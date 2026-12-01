@@ -1,0 +1,79 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 24px;
+    min-height: 100vh;
+    background-color: #FAF3E0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: "Times New Roman", Times, serif;
+}
+
+.khung-trang {
+    width: 780px;
+    max-width: 100%;
+}
+
+h1 {
+    color: #E65100;
+    font-size: 26px;
+    text-align: center;
+    margin: 0 0 24px 0;
+}
+
+.bo-cuc {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 24px;
+    align-items: start;
+}
+
+.cot-anh img {
+    width: 100%;
+    display: block;
+    border-radius: 6px;
+}
+
+table {
+    width: 100%;
+    background-color: #FFFFFF;
+    border-collapse: collapse;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+thead th {
+    background-color: #E65100;
+    color: #FFFFFF;
+    font-weight: bold;
+    padding: 9px 12px;
+    border: 1px solid #E0D6C2;
+}
+
+tbody td {
+    padding: 9px 12px;
+    border-bottom: 1px solid #E0D6C2;
+    border-left: 1px solid #E0D6C2;
+    border-right: 1px solid #E0D6C2;
+    color: #222222;
+}
+
+tbody tr:nth-child(odd) {
+    background-color: #FFFFFF;
+}
+
+tbody tr:nth-child(even) {
+    background-color: #FDF8EF;
+}
+
+.cot-stt {
+    width: 60px;
+    text-align: center;
+}
+
+.cot-ten {
+    text-align: left;
+}
