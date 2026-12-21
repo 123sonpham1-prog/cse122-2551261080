@@ -1,3 +1,4 @@
+
 * {
   box-sizing: border-box;
 }
@@ -13,7 +14,7 @@ body {
   font-family: Arial, Helvetica, sans-serif;
 }
 
-.khung-bai {
+.main-container {
   width: 100%;
   max-width: 760px;
   display: flex;
@@ -22,7 +23,7 @@ body {
   gap: 30px;
 }
 
-.khung-dong-ho {
+.clock-container {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -33,24 +34,24 @@ body {
   box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
 }
 
-.khung-dong-ho .so {
+.clock-container .digit {
   display: block;
   width: 64px;
   height: 104px;
 }
 
-.khung-dong-ho .hai-cham {
+.clock-container .colon {
   display: block;
   width: 30px;
   height: 104px;
   transition: opacity 0.12s linear;
 }
 
-.khung-dong-ho .hai-cham.an {
+.clock-container .colon.hidden {
   opacity: 0;
 }
 
-.khung-chao {
+.greeting-container {
   width: 100%;
   padding: 26px 30px;
   background: #ffffff;
@@ -59,7 +60,7 @@ body {
   text-align: center;
 }
 
-.chao {
+.greeting {
   margin: 0;
   color: #c62828;
   font-family: "Times New Roman", Times, serif;
@@ -68,18 +69,18 @@ body {
 }
 
 @media (max-width: 600px) {
-  .khung-dong-ho {
+  .clock-container {
     gap: 5px;
     padding: 18px 14px;
     border-radius: 14px;
   }
 
-  .khung-dong-ho .so {
+  .clock-container .digit {
     width: 38px;
     height: 62px;
   }
 
-  .khung-dong-ho .hai-cham {
+  .clock-container .colon {
     width: 18px;
     height: 62px;
   }
