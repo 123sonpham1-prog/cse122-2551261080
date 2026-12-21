@@ -1,7 +1,6 @@
 * {
   box-sizing: border-box;
 }
-
 body {
   margin: 0;
   padding: 28px 18px 40px;
@@ -9,7 +8,6 @@ body {
   color: #1f2937;
   font-family: "Times New Roman", Times, serif;
 }
-
 .khung-bai {
   max-width: 1060px;
   margin: 0 auto;
@@ -18,11 +16,9 @@ body {
   gap: 30px;
   align-items: start;
 }
-
 .anh-mui-ne {
   margin: 0;
 }
-
 .anh-mui-ne img {
   display: block;
   width: 100%;
@@ -32,12 +28,10 @@ body {
   cursor: zoom-in;
   transition: transform 0.3s ease;
 }
-
 .anh-mui-ne img.phong-to {
   transform: scale(1.04);
   cursor: zoom-out;
 }
-
 .noi-dung h1 {
   margin: 0 0 18px;
   color: #C9A227;
@@ -50,14 +44,12 @@ body {
     2px 2px 0 rgba(138, 109, 18, 0.55),
     4px 4px 8px rgba(0, 0, 0, 0.28);
 }
-
 .khung-noi-dung {
   padding: 20px 26px;
   border: 2px dashed #E07B00;
   border-radius: 8px;
   background: #ffffff;
 }
-
 .khung-noi-dung p {
   margin: 0 0 15px;
   color: #1f2937;
@@ -65,30 +57,24 @@ body {
   line-height: 1.8;
   text-align: justify;
 }
-
 .khung-noi-dung p:last-child {
   margin-bottom: 0;
 }
-
 .dia-danh {
   color: #d32f2f;
   font-weight: 700;
 }
-
 @media (max-width: 760px) {
   .khung-bai {
     grid-template-columns: 1fr;
     gap: 22px;
   }
-
   .anh-mui-ne {
     max-width: 340px;
   }
-
   .noi-dung h1 {
     font-size: 24px;
   }
-
   .khung-noi-dung {
     padding: 16px 18px;
   }
