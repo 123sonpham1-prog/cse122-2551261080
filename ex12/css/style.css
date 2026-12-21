@@ -1,3 +1,4 @@
+
 * {
   box-sizing: border-box;
 }
@@ -13,7 +14,7 @@ body {
   background: #e8f1f8 url("../images/Nen.gif") repeat;
 }
 
-.khung-bai {
+.calendar-container {
   width: 100%;
   max-width: 420px;
   padding: 28px 24px;
@@ -29,25 +30,25 @@ h1 {
   font-size: 21px;
 }
 
-.to-lich {
+.calendar {
   padding: 18px 12px;
   background: #fff;
   border: 1px solid #ccc;
   border-radius: 4px;
 }
 
-.nam {
+.year {
   color: #C62828;
   font-size: 14px;
 }
 
-.thang {
+.month {
   margin-top: 5px;
   color: #1565C0;
   font-size: 18px;
 }
 
-.ngay {
+.day {
   margin: 4px 0;
   color: #C62828;
   font-size: 52px;
@@ -55,19 +56,19 @@ h1 {
   line-height: 1.2;
 }
 
-.thu {
+.weekday {
   color: #1565C0;
   font-size: 18px;
 }
 
-.chao {
+.greeting {
   margin: 16px 0;
   color: #C62828;
   font-size: 17px;
   font-style: italic;
 }
 
-#form-lich {
+#calendar-form {
   display: flex;
   flex-wrap: wrap;
   align-items: end;
@@ -78,20 +79,20 @@ h1 {
   border-radius: 8px;
 }
 
-.o-nhap {
+.input-group {
   display: flex;
   flex-direction: column;
   gap: 6px;
   min-width: 75px;
 }
 
-.o-nhap label {
+.input-group label {
   color: #333;
   font-size: 14px;
   font-weight: bold;
 }
 
-.o-nhap input {
+.input-group input {
   width: 78px;
   padding: 8px 5px;
   border: 1px solid #aaa;
@@ -114,27 +115,27 @@ button:hover {
   background: #0D47A1;
 }
 
-.thong-bao {
+.message {
   flex-basis: 100%;
   margin: 0;
   color: #C62828;
   font-size: 13px;
 }
 
-.thong-bao:empty {
+.message:empty {
   display: none;
 }
 
 @media (max-width: 420px) {
-  .khung-bai {
+  .calendar-container {
     padding: 22px 14px;
   }
 
-  #form-lich {
+  #calendar-form {
     gap: 8px;
   }
 
-  .o-nhap input {
+  .input-group input {
     width: 70px;
   }
 }
