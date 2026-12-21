@@ -1,4 +1,3 @@
-```css
 * {
   box-sizing: border-box;
 }
@@ -15,7 +14,7 @@ body {
   color: #111827;
 }
 
-.app {
+.ung-dung {
   width: 600px;
   max-width: 100%;
   overflow: hidden;
@@ -24,33 +23,33 @@ body {
   box-shadow: 0 14px 34px rgba(0, 0, 0, 0.1);
 }
 
-.app header {
+.ung-dung header {
   padding: 18px 24px;
   background: #6d28d9;
   color: #ffffff;
 }
 
-.app header h1 {
+.ung-dung header h1 {
   margin: 0 0 5px;
   font-size: 24px;
   line-height: 1.25;
 }
 
-.app header p {
+.ung-dung header p {
   margin: 0;
   font-size: 14px;
   line-height: 1.45;
   opacity: 0.92;
 }
 
-.input-bar {
+.thanh-nhap {
   display: flex;
   gap: 10px;
   padding: 16px 20px;
   border-bottom: 1px solid #f1f5f9;
 }
 
-.input-bar input {
+.thanh-nhap input {
   flex: 1;
   min-width: 0;
   padding: 10px 12px;
@@ -62,12 +61,12 @@ body {
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.input-bar input:focus {
+.thanh-nhap input:focus {
   border-color: #6d28d9;
   box-shadow: 0 0 0 3px rgba(109, 40, 217, 0.14);
 }
 
-.input-bar button {
+.thanh-nhap button {
   padding: 0 22px;
   border: none;
   border-radius: 8px;
@@ -80,17 +79,17 @@ body {
   transition: background-color 0.2s ease;
 }
 
-.input-bar button:hover {
+.thanh-nhap button:hover {
   background: #5b21b6;
 }
 
-#task-list {
+#danh-sach {
   margin: 0;
   padding: 0 20px;
   list-style: none;
 }
 
-#task-list li {
+#danh-sach li {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -100,11 +99,11 @@ body {
   user-select: none;
 }
 
-#task-list li:last-child {
+#danh-sach li:last-child {
   border-bottom: none;
 }
 
-.checkbox {
+.o-kiem {
   position: relative;
   flex: 0 0 20px;
   width: 20px;
@@ -115,7 +114,7 @@ body {
   transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
-.task-name {
+.ten-viec {
   flex: 1;
   min-width: 0;
   font-size: 15px;
@@ -125,12 +124,12 @@ body {
   transition: color 0.2s ease;
 }
 
-#task-list li.done .checkbox {
+#danh-sach li.done .o-kiem {
   background: #6d28d9;
   border-color: #6d28d9;
 }
 
-#task-list li.done .checkbox::after {
+#danh-sach li.done .o-kiem::after {
   content: "✓";
   position: absolute;
   inset: 0;
@@ -142,12 +141,12 @@ body {
   font-weight: 700;
 }
 
-#task-list li.done .task-name {
+#danh-sach li.done .ten-viec {
   color: #9ca3af;
   text-decoration: line-through;
 }
 
-.delete-btn {
+.nut-xoa {
   flex-shrink: 0;
   padding: 5px 12px;
   border: none;
@@ -161,11 +160,11 @@ body {
   transition: background-color 0.2s ease;
 }
 
-.delete-btn:hover {
+.nut-xoa:hover {
   background: #fecaca;
 }
 
-.footer {
+.chan-trang {
   padding: 16px 24px;
   color: #6b7280;
   font-size: 14px;
