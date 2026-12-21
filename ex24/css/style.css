@@ -1,7 +1,6 @@
 * {
   box-sizing: border-box;
 }
-
 body {
   min-height: 100vh;
   margin: 0;
@@ -10,19 +9,16 @@ body {
   color: #0f172a;
   font-family: Arial, Helvetica, sans-serif;
 }
-
 .khung-gia {
   max-width: 1120px;
   margin: 0 auto;
 }
-
 .khung-gia h1 {
   margin: 0 0 8px;
   text-align: center;
   font-size: 32px;
   line-height: 1.25;
 }
-
 .phu-de {
   margin: 0 0 36px;
   text-align: center;
@@ -30,14 +26,12 @@ body {
   font-size: 15px;
   line-height: 1.5;
 }
-
 .bang-gia {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 22px;
   align-items: start;
 }
-
 .goi {
   display: flex;
   flex-direction: column;
@@ -50,22 +44,18 @@ body {
   text-align: center;
   transition: transform 0.28s ease, box-shadow 0.28s ease;
 }
-
 .goi:hover {
   transform: translateY(-6px);
   box-shadow: 0 16px 32px rgba(15, 23, 42, 0.12);
 }
-
 .goi.hot {
   border: 2px solid #4f46e5;
   transform: translateY(-10px);
   box-shadow: 0 16px 34px rgba(79, 70, 229, 0.22);
 }
-
 .goi.hot:hover {
   transform: translateY(-14px);
 }
-
 .nhan-goi {
   display: inline-block;
   margin-bottom: 12px;
@@ -77,18 +67,15 @@ body {
   font-weight: 700;
   letter-spacing: 0.5px;
 }
-
 .goi.hot .nhan-goi {
   background: #e0e7ff;
 }
-
 .ten-goi {
   margin: 0 0 10px;
   color: #1e293b;
   font-size: 20px;
   line-height: 1.3;
 }
-
 .gia {
   display: flex;
   align-items: baseline;
@@ -99,13 +86,11 @@ body {
   font-weight: 800;
   line-height: 1.15;
 }
-
 .don-vi {
   color: #64748b;
   font-size: 14px;
   font-weight: 400;
 }
-
 .tinh-nang {
   flex-grow: 1;
   margin: 20px 0 24px;
@@ -118,7 +103,6 @@ body {
   font-size: 15px;
   line-height: 1.45;
 }
-
 .nut-goi {
   width: 100%;
   padding: 12px 18px;
@@ -132,22 +116,18 @@ body {
   cursor: pointer;
   transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
-
 .nut-goi:hover {
   background: #e0e7ff;
   transform: translateY(-2px);
 }
-
 .goi.hot .nut-goi {
   background: #4f46e5;
   color: #ffffff;
   box-shadow: 0 6px 14px rgba(79, 70, 229, 0.3);
 }
-
 .goi.hot .nut-goi:hover {
   background: #4338ca;
 }
-
 .thong-bao-goi {
   min-height: 1.5em;
   margin: 22px 0 0;
@@ -156,13 +136,11 @@ body {
   font-weight: 700;
   text-align: center;
 }
-
 @media (max-width: 860px) {
   .bang-gia {
     grid-template-columns: 1fr;
     gap: 18px;
   }
-
   .goi.hot,
   .goi.hot:hover {
     transform: none;
