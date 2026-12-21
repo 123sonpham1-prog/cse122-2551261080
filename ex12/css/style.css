@@ -1,0 +1,140 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  padding: 30px 16px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #e8f1f8 url("../images/Nen.gif") repeat;
+}
+
+.khung-bai {
+  width: 100%;
+  max-width: 420px;
+  padding: 28px 24px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.94);
+  border-radius: 10px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.18);
+}
+
+h1 {
+  margin: 0 0 20px;
+  color: #263b57;
+  font-size: 21px;
+}
+
+.to-lich {
+  padding: 18px 12px;
+  background: #fff;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.nam {
+  color: #C62828;
+  font-size: 14px;
+}
+
+.thang {
+  margin-top: 5px;
+  color: #1565C0;
+  font-size: 18px;
+}
+
+.ngay {
+  margin: 4px 0;
+  color: #C62828;
+  font-size: 52px;
+  font-weight: bold;
+  line-height: 1.2;
+}
+
+.thu {
+  color: #1565C0;
+  font-size: 18px;
+}
+
+.chao {
+  margin: 16px 0;
+  color: #C62828;
+  font-size: 17px;
+  font-style: italic;
+}
+
+#form-lich {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: center;
+  gap: 10px;
+  padding: 16px 10px;
+  border: 2px solid #1565C0;
+  border-radius: 8px;
+}
+
+.o-nhap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 75px;
+}
+
+.o-nhap label {
+  color: #333;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.o-nhap input {
+  width: 78px;
+  padding: 8px 5px;
+  border: 1px solid #aaa;
+  border-radius: 5px;
+  text-align: center;
+  font-size: 15px;
+}
+
+button {
+  padding: 9px 17px;
+  border: 0;
+  border-radius: 5px;
+  background: #1565C0;
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #0D47A1;
+}
+
+.thong-bao {
+  flex-basis: 100%;
+  margin: 0;
+  color: #C62828;
+  font-size: 13px;
+}
+
+.thong-bao:empty {
+  display: none;
+}
+
+@media (max-width: 420px) {
+  .khung-bai {
+    padding: 22px 14px;
+  }
+
+  #form-lich {
+    gap: 8px;
+  }
+
+  .o-nhap input {
+    width: 70px;
+  }
+}
