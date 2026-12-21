@@ -1,275 +1,256 @@
+const phepTinhEl = document.getElementById("phep-tinh");
+const ketQuaEl = document.getElementById("ket-qua");
+const banPhimEl = document.getElementById("ban-phim");
 
-const expressionEl = document.getElementById("expression");
-const resultEl = document.getElementById("result");
-const keypadEl = document.getElementById("keypad");
+let bieuThuc = "";
+let vuaTinh = false;
+let ketQuaXemTruoc = "0";
 
-let expression = "";
-let justCalculated = false;
-let previewResult = "0";
-
-function formatNumber(number) {
-  const rounded = Math.round(number * 1e10) / 1e10;
-  return String(rounded);
+function dinhDangSo(so) {
+  const lamTron = Math.round(so * 1e10) / 1e10;
+  return String(lamTron);
 }
 
-// Safe expression parser: no eval, supports + − × ÷ %, () and decimals.
-function calculateExpression(input) {
-  const s = input.replace(/\s+/g, "");
+// Bộ phân tích biểu thức an toàn: không dùng eval, hỗ trợ + − × ÷ %, () và số thập phân.
+function tinhBieuThuc(chuoi) {
+  const s = chuoi.replace(/\s+/g, "");
   if (!s) {
     return null;
   }
 
   let i = 0;
 
-  function isDigit(c) {
+  function laChuSo(c) {
     return c >= "0" && c <= "9";
   }
 
-  function parsePrimary() {
+  function docCoBan() {
     if (i >= s.length) {
-      throw new Error("Missing operand");
+      throw new Error("Thiếu toán hạng");
     }
 
     if (s[i] === "(") {
       i++;
-      const value = parseExpression();
+      const giaTri = docBieuThuc();
       if (s[i] !== ")") {
-        throw new Error("Missing closing parenthesis");
+        throw new Error("Thiếu dấu ngoặc đóng");
       }
       i++;
-      return value;
+      return giaTri;
     }
 
-    const start = i;
-    let hasDecimal = false;
-
-    while (i < s.length && (isDigit(s[i]) || (s[i] === "." && !hasDecimal))) {
+    const batDau = i;
+    let coDauCham = false;
+    while (i < s.length && (laChuSo(s[i]) || (s[i] === "." && !coDauCham))) {
       if (s[i] === ".") {
-        hasDecimal = true;
+        coDauCham = true;
       }
       i++;
     }
 
-    if (start === i) {
-      throw new Error("Invalid character");
+    if (batDau === i) {
+      throw new Error("Ký tự không hợp lệ");
     }
 
-    const number = Number(s.slice(start, i));
-    if (!Number.isFinite(number)) {
-      throw new Error("Invalid number");
+    const so = Number(s.slice(batDau, i));
+    if (!Number.isFinite(so)) {
+      throw new Error("Số không hợp lệ");
     }
-    return number;
+    return so;
   }
 
-  function parseFactor() {
-    let sign = 1;
-
+  function docNhan() {
+    let dau = 1;
     while (i < s.length && (s[i] === "+" || s[i] === "-" || s[i] === "−")) {
       if (s[i] === "-" || s[i] === "−") {
-        sign = -sign;
+        dau = -dau;
       }
       i++;
     }
 
-    let value = parsePrimary() * sign;
-
+    let giaTri = docCoBan() * dau;
     while (i < s.length && s[i] === "%") {
       i++;
-      value /= 100;
+      giaTri /= 100;
     }
-
-    return value;
+    return giaTri;
   }
 
-  function parseTerm() {
-    let value = parseFactor();
-
+  function docHang() {
+    let giaTri = docNhan();
     while (i < s.length && (s[i] === "×" || s[i] === "÷")) {
-      const operator = s[i];
+      const phep = s[i];
       i++;
-      const right = parseFactor();
-
-      if (operator === "÷") {
-        if (right === 0) {
-          throw new Error("Cannot divide by zero");
+      const phai = docNhan();
+      if (phep === "÷") {
+        if (phai === 0) {
+          throw new Error("Không thể chia cho 0");
         }
-        value /= right;
+        giaTri /= phai;
       } else {
-        value *= right;
+        giaTri *= phai;
       }
     }
-
-    return value;
+    return giaTri;
   }
 
-  function parseExpression() {
-    let value = parseTerm();
-
+  function docBieuThuc() {
+    let giaTri = docHang();
     while (i < s.length && (s[i] === "+" || s[i] === "-" || s[i] === "−")) {
-      const operator = s[i];
+      const phep = s[i];
       i++;
-      const right = parseTerm();
-      value = operator === "+" ? value + right : value - right;
+      const phai = docHang();
+      giaTri = phep === "+" ? giaTri + phai : giaTri - phai;
     }
-
-    return value;
+    return giaTri;
   }
 
-  const result = parseExpression();
-
+  const ketQua = docBieuThuc();
   if (i !== s.length) {
-    throw new Error("Incomplete expression");
+    throw new Error("Biểu thức chưa hoàn chỉnh");
   }
-
-  if (!Number.isFinite(result)) {
-    throw new Error("Invalid result");
+  if (!Number.isFinite(ketQua)) {
+    throw new Error("Kết quả không hợp lệ");
   }
-
-  return result;
+  return ketQua;
 }
 
-function formatExpression(input) {
-  return input
+function hienThiBieuThuc(chuoi) {
+  return chuoi
     .replace(/\s+/g, "")
     .replace(/([+−×÷])/g, " $1 ")
     .replace(/\s+/g, " ")
     .trim();
 }
 
-function updatePreview() {
-  expressionEl.textContent = formatExpression(expression);
+function capNhatXemTruoc() {
+  phepTinhEl.textContent = hienThiBieuThuc(bieuThuc);
 
-  if (!expression) {
-    previewResult = "0";
-    resultEl.textContent = "0";
-    resultEl.classList.remove("error");
+  if (!bieuThuc) {
+    ketQuaXemTruoc = "0";
+    ketQuaEl.textContent = "0";
+    ketQuaEl.classList.remove("loi");
     return;
   }
 
   try {
-    const result = calculateExpression(expression);
-    previewResult = formatNumber(result);
-    resultEl.textContent = previewResult;
-    resultEl.classList.remove("error");
-  } catch (error) {
-    // Incomplete expression: keep the previous preview result.
+    const ketQua = tinhBieuThuc(bieuThuc);
+    ketQuaXemTruoc = dinhDangSo(ketQua);
+    ketQuaEl.textContent = ketQuaXemTruoc;
+    ketQuaEl.classList.remove("loi");
+  } catch (loi) {
+    // Biểu thức đang gõ dở: giữ kết quả xem trước gần nhất.
   }
 }
 
-function clearAll() {
-  expression = "";
-  justCalculated = false;
-  previewResult = "0";
-  resultEl.classList.remove("error");
-  updatePreview();
+function xoaHet() {
+  bieuThuc = "";
+  vuaTinh = false;
+  ketQuaXemTruoc = "0";
+  ketQuaEl.classList.remove("loi");
+  capNhatXemTruoc();
 }
 
-function deleteLastCharacter() {
-  if (justCalculated) {
-    clearAll();
+function xoaMotKyTu() {
+  if (vuaTinh) {
+    xoaHet();
     return;
   }
-
-  expression = expression.slice(0, -1);
-  updatePreview();
+  bieuThuc = bieuThuc.slice(0, -1);
+  capNhatXemTruoc();
 }
 
-function calculateResult() {
-  if (!expression) {
-    resultEl.textContent = "0";
+function tinhKetQua() {
+  if (!bieuThuc) {
+    ketQuaEl.textContent = "0";
     return;
   }
 
   try {
-    const result = calculateExpression(expression);
-    const resultText = formatNumber(result);
-
-    expressionEl.textContent = formatExpression(expression) + " =";
-    resultEl.textContent = resultText;
-    resultEl.classList.remove("error");
-
-    expression = resultText;
-    previewResult = resultText;
-    justCalculated = true;
-  } catch (error) {
-    resultEl.textContent = error.message === "Cannot divide by zero"
-      ? "Cannot divide by zero"
-      : "Invalid expression";
-
-    resultEl.classList.add("error");
-    justCalculated = false;
+    const ketQua = tinhBieuThuc(bieuThuc);
+    const ketQuaText = dinhDangSo(ketQua);
+    phepTinhEl.textContent = hienThiBieuThuc(bieuThuc) + " =";
+    ketQuaEl.textContent = ketQuaText;
+    ketQuaEl.classList.remove("loi");
+    bieuThuc = ketQuaText;
+    ketQuaXemTruoc = ketQuaText;
+    vuaTinh = true;
+  } catch (loi) {
+    ketQuaEl.textContent = loi.message === "Không thể chia cho 0"
+      ? "Không thể chia cho 0"
+      : "Biểu thức không hợp lệ";
+    ketQuaEl.classList.add("loi");
+    vuaTinh = false;
   }
 }
 
-function isOperator(character) {
-  return ["+", "−", "×", "÷", "%", ")"].includes(character);
+function laToanTu(kyTu) {
+  return ["+", "−", "×", "÷", "%", ")"].includes(kyTu);
 }
 
-function handleInput(value) {
-  if (value === "C") {
-    clearAll();
+function bamPhim(giaTri) {
+  if (giaTri === "C") {
+    xoaHet();
     return;
   }
 
-  if (value === "=") {
-    calculateResult();
+  if (giaTri === "=") {
+    tinhKetQua();
     return;
   }
 
-  if (justCalculated) {
-    if (isOperator(value)) {
-      justCalculated = false;
+  if (vuaTinh) {
+    if (laToanTu(giaTri)) {
+      vuaTinh = false;
     } else {
-      expression = "";
+      bieuThuc = "";
     }
-    justCalculated = false;
+    vuaTinh = false;
   }
 
-  expression += value;
-  updatePreview();
+  bieuThuc += giaTri;
+  capNhatXemTruoc();
 }
 
-keypadEl.addEventListener("click", function (event) {
-  const button = event.target.closest("button[data-value]");
-
-  if (!button) {
+banPhimEl.addEventListener("click", function (event) {
+  const nut = event.target.closest("button[data-gia-tri]");
+  if (!nut) {
     return;
   }
-
-  handleInput(button.dataset.value);
-  button.blur();
+  bamPhim(nut.dataset.giaTri);
+  nut.blur();
 });
 
 document.addEventListener("keydown", function (event) {
-  const key = event.key;
+  const phim = event.key;
 
   if (event.target && event.target.tagName === "BUTTON" &&
-      (key === "Enter" || key === " ")) {
+      (phim === "Enter" || phim === " ")) {
     return;
   }
 
-  if (/^[0-9.]$/.test(key)) {
-    handleInput(key);
-  } else if (key === "+" || key === "%" || key === "(" || key === ")") {
+  if (/^[0-9.]$/.test(phim)) {
+    bamPhim(phim);
+  } else if (phim === "+" || phim === "%" || phim === "(" || phim === ")") {
     event.preventDefault();
-    handleInput(key);
-  } else if (key === "-") {
+    bamPhim(phim);
+  } else if (phim === "-") {
     event.preventDefault();
-    handleInput("−");
-  } else if (key === "*") {
-    handleInput("×");
-  } else if (key === "/") {
+    bamPhim("−");
+  } else if (phim === "*") {
+    bamPhim("×");
+  } else if (phim === "/") {
     event.preventDefault();
-    handleInput("÷");
-  } else if (key === "Enter" || key === "=") {
+    bamPhim("÷");
+  } else if (phim === "Enter" || phim === "=") {
     event.preventDefault();
-    handleInput("=");
-  } else if (key === "Escape" || key.toLowerCase() === "c") {
-    handleInput("C");
-  } else if (key === "Backspace") {
+    bamPhim("=");
+  } else if (phim === "Escape" || phim.toLowerCase() === "c") {
+    bamPhim("C");
+  } else if (phim === "Backspace") {
     event.preventDefault();
-    deleteLastCharacter();
+    xoaMotKyTu();
   }
 });
 
-clearAll();
+xoaHet();
