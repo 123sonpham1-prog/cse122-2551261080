@@ -1,7 +1,7 @@
-document.querySelectorAll(".o-anh").forEach(function (khung) {
-  const chuThich = khung.querySelector("figcaption");
-  khung.tabIndex = 0;
-  if (chuThich) {
-    khung.setAttribute("aria-label", chuThich.textContent.trim());
+document.querySelectorAll(".image-card").forEach(function (card) {
+  const caption = card.querySelector("figcaption");
+  card.tabIndex = 0;
+  if (caption) {
+    card.setAttribute("aria-label", caption.textContent.trim());
   }
 });
