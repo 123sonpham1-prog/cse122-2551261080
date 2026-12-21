@@ -1,7 +1,6 @@
 * {
   box-sizing: border-box;
 }
-
 body {
   min-height: 100vh;
   margin: 0;
@@ -10,19 +9,16 @@ body {
   color: #0f172a;
   font-family: Arial, Helvetica, sans-serif;
 }
-
 .thu-vien {
   max-width: 1120px;
   margin: 0 auto;
 }
-
 .thu-vien h1 {
   margin: 0 0 8px;
   text-align: center;
   font-size: 32px;
   line-height: 1.25;
 }
-
 .phu-de {
   margin: 0 0 26px;
   text-align: center;
@@ -30,7 +26,6 @@ body {
   font-size: 15px;
   line-height: 1.5;
 }
-
 .luoi-anh {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -38,7 +33,6 @@ body {
   max-width: 1100px;
   margin: 0 auto;
 }
-
 .o-anh {
   position: relative;
   height: 180px;
@@ -48,7 +42,6 @@ body {
   background: #cbd5e1;
   box-shadow: 0 6px 18px rgba(15, 23, 42, 0.14);
 }
-
 .o-anh img {
   display: block;
   width: 100%;
@@ -56,12 +49,10 @@ body {
   object-fit: cover;
   transition: transform 0.45s ease;
 }
-
 .o-anh:hover img,
 .o-anh:focus-within img {
   transform: scale(1.12);
 }
-
 .lop-phu {
   position: absolute;
   left: 0;
@@ -76,18 +67,15 @@ body {
   background: linear-gradient(to top, rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0));
   pointer-events: none;
 }
-
 @media (max-width: 860px) {
   .luoi-anh {
     grid-template-columns: repeat(2, 1fr);
   }
 }
-
 @media (max-width: 540px) {
   .thu-vien h1 {
     font-size: 26px;
   }
-
   .luoi-anh {
     grid-template-columns: 1fr;
   }
