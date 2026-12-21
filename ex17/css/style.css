@@ -1,0 +1,136 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  padding: 32px 16px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  background: #fff7ed;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #111827;
+}
+
+.the-dk {
+  width: 560px;
+  max-width: 100%;
+  padding: 30px 34px 28px;
+  background: #ffffff;
+  border: 1px solid #fed7aa;
+  border-radius: 12px;
+  box-shadow: 0 14px 34px rgba(194, 65, 12, 0.08);
+}
+
+.the-dk h1 {
+  margin: 0 0 6px;
+  color: #c2410c;
+  font-size: 28px;
+  line-height: 1.25;
+}
+
+.mo-ta {
+  margin: 0 0 22px;
+  color: #6b7280;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.nhom-truong {
+  margin-bottom: 16px;
+}
+
+.nhom-truong label {
+  display: block;
+  margin-bottom: 6px;
+  color: #374151;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.nhom-truong input {
+  width: 100%;
+  padding: 11px 12px;
+  border: 2px solid #e5e7eb;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #111827;
+  font-family: inherit;
+  font-size: 16px;
+  outline: none;
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.nhom-truong input:focus {
+  border-color: #fb923c;
+  box-shadow: 0 0 0 3px rgba(251, 146, 60, 0.15);
+}
+
+.nhom-truong input.ok {
+  border: 2px solid #16a34a;
+  background: #ffffff;
+}
+
+.nhom-truong input.loi {
+  border: 2px solid #dc2626;
+  background: #fef2f2;
+}
+
+.tb {
+  min-height: 20px;
+  margin-top: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.tb.ok {
+  color: #16a34a;
+}
+
+.tb.loi {
+  color: #dc2626;
+}
+
+.thong-bao-chung {
+  display: none;
+  margin-top: 6px;
+  padding: 11px 14px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.thong-bao-chung.thanh-cong {
+  display: block;
+  background: #dcfce7;
+  border: 1px solid #86efac;
+  color: #166534;
+}
+
+.nut-gui {
+  width: 100%;
+  margin-top: 8px;
+  padding: 13px 18px;
+  border: none;
+  border-radius: 8px;
+  background: #c2410c;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.nut-gui:hover {
+  background: #9a3412;
+}
+
+@media (max-width: 520px) {
+  .the-dk {
+    padding: 24px 20px;
+  }
+}
