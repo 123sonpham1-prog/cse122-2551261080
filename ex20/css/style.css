@@ -1,0 +1,115 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  padding: 30px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  background: radial-gradient(circle at top, #1d2429 0%, #0b0f12 72%);
+  color: #e5e7eb;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.bo-loc-an {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.khung-anh {
+  width: 640px;
+  max-width: 100%;
+  padding: 18px 18px 14px;
+  background: #1c2226;
+  border: 1px solid #2c3338;
+  border-radius: 12px;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.55);
+  text-align: center;
+}
+
+#anh-minh-hoa {
+  display: block;
+  width: 100%;
+  height: 330px;
+  object-fit: cover;
+  border-radius: 8px;
+  background: #0f1418;
+  transition: filter 0.45s ease, transform 0.45s ease, opacity 0.45s ease;
+}
+
+.chu-nghe-thuat {
+  margin: 12px 0 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 30px;
+  font-style: italic;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  background: linear-gradient(
+    90deg,
+    #b8860b 0%,
+    #f7e08a 25%,
+    #ffd700 45%,
+    #fff3b0 55%,
+    #c9971c 75%,
+    #8a6d1a 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+.thanh-nut {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  max-width: 820px;
+}
+
+.nut-hieu-ung {
+  padding: 9px 15px;
+  border: 1px solid #374151;
+  border-radius: 8px;
+  background: #1f2937;
+  color: #e5e7eb;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.nut-hieu-ung:hover {
+  background: #374151;
+}
+
+.nut-hieu-ung.active {
+  background: #0d6efd;
+  border-color: #0d6efd;
+  color: #ffffff;
+  box-shadow: 0 0 14px rgba(13, 110, 253, 0.55);
+}
+
+.nut-hieu-ung:focus-visible {
+  outline: 2px solid #93c5fd;
+  outline-offset: 2px;
+}
+
+@media (max-width: 560px) {
+  #anh-minh-hoa {
+    height: 240px;
+  }
+
+  .chu-nghe-thuat {
+    font-size: 24px;
+  }
+}
