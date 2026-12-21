@@ -1,3 +1,4 @@
+
 * {
   box-sizing: border-box;
 }
@@ -10,12 +11,12 @@ body {
   font-family: "Times New Roman", Times, serif;
 }
 
-.bai-viet {
+.article {
   max-width: 1040px;
   margin: 0 auto;
 }
 
-.bai-viet h1 {
+.article h1 {
   margin: 0 0 18px;
   color: #E65100;
   font-size: 30px;
@@ -23,13 +24,13 @@ body {
   line-height: 1.2;
 }
 
-.bai-viet h1 span {
+.article h1 span {
   display: block;
   font-size: 0.6em;
   font-weight: 400;
 }
 
-.cot-bai {
+.article-columns {
   display: grid;
   grid-template-columns: 2fr 1fr;
   gap: 24px;
@@ -37,18 +38,18 @@ body {
   margin-bottom: 24px;
 }
 
-.noi-dung p {
+.article-content p {
   margin: 0 0 16px;
   font-size: 18px;
   line-height: 1.75;
   text-align: justify;
 }
 
-.noi-dung p:last-child {
+.article-content p:last-child {
   margin-bottom: 0;
 }
 
-.cot-bai p:first-of-type::first-letter {
+.article-columns p:first-of-type::first-letter {
   float: left;
   padding-right: 6px;
   color: #E65100;
@@ -57,7 +58,7 @@ body {
   line-height: 0.85;
 }
 
-.cot-bai img {
+.article-columns img {
   display: block;
   width: 100%;
   height: auto;
@@ -65,14 +66,14 @@ body {
   box-shadow: 0 8px 20px rgba(15, 23, 42, 0.16);
 }
 
-.hop-dac-san {
+.specialty-box {
   padding: 14px 28px 18px;
   background: #f4fbf4;
   border: 2px solid #2E7D32;
   border-radius: 8px;
 }
 
-.hop-dac-san h2 {
+.specialty-box h2 {
   margin: 0 0 8px;
   color: #2E7D32;
   font-size: 22px;
@@ -80,14 +81,14 @@ body {
   font-weight: 700;
 }
 
-.hop-dac-san ul {
+.specialty-box ul {
   margin: 0;
   padding-left: 22px;
   columns: 2;
   column-gap: 60px;
 }
 
-.hop-dac-san li {
+.specialty-box li {
   font-size: 18px;
   line-height: 1.8;
   break-inside: avoid;
@@ -96,30 +97,30 @@ body {
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-.hop-dac-san li:hover {
+.specialty-box li:hover {
   color: #1b5e20;
 }
 
-.hop-dac-san li.chon {
+.specialty-box li.selected {
   background: #d7f2d9;
   color: #1b5e20;
   font-weight: 700;
 }
 
 @media (max-width: 720px) {
-  .bai-viet h1 {
+  .article h1 {
     font-size: 26px;
   }
 
-  .cot-bai {
+  .article-columns {
     grid-template-columns: 1fr;
   }
 
-  .cot-bai img {
+  .article-columns img {
     max-width: 420px;
   }
 
-  .hop-dac-san ul {
+  .specialty-box ul {
     columns: 1;
   }
 }
