@@ -8,7 +8,7 @@ body {
   flex: 0 0 230px;
 }
 
-.noi-dung-chinh {
+.main-content {
   min-height: 100vh;
   background: #f1f5f9;
 }
@@ -39,7 +39,7 @@ body {
 }
 
 @media (max-width: 767.98px) {
-  .bang-dieu-khien {
+  .dashboard {
     flex-direction: column;
   }
 
@@ -49,11 +49,11 @@ body {
     flex: 0 0 auto;
   }
 
-  .noi-dung-chinh {
+  .main-content {
     min-height: auto;
   }
 
-  .noi-dung-chinh > .d-flex {
+  .main-content > .d-flex {
     flex-wrap: wrap;
     gap: 10px;
   }
