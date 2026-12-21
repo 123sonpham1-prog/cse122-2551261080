@@ -1,7 +1,6 @@
 * {
   box-sizing: border-box;
 }
-
 body {
   min-height: 100vh;
   margin: 0;
@@ -13,7 +12,6 @@ body {
   font-family: Arial, Helvetica, sans-serif;
   color: #111827;
 }
-
 .ung-dung {
   width: 600px;
   max-width: 100%;
@@ -22,33 +20,28 @@ body {
   border-radius: 12px;
   box-shadow: 0 14px 34px rgba(0, 0, 0, 0.1);
 }
-
 .ung-dung header {
   padding: 18px 24px;
   background: #6d28d9;
   color: #ffffff;
 }
-
 .ung-dung header h1 {
   margin: 0 0 5px;
   font-size: 24px;
   line-height: 1.25;
 }
-
 .ung-dung header p {
   margin: 0;
   font-size: 14px;
   line-height: 1.45;
   opacity: 0.92;
 }
-
 .thanh-nhap {
   display: flex;
   gap: 10px;
   padding: 16px 20px;
   border-bottom: 1px solid #f1f5f9;
 }
-
 .thanh-nhap input {
   flex: 1;
   min-width: 0;
@@ -60,12 +53,10 @@ body {
   outline: none;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
-
 .thanh-nhap input:focus {
   border-color: #6d28d9;
   box-shadow: 0 0 0 3px rgba(109, 40, 217, 0.14);
 }
-
 .thanh-nhap button {
   padding: 0 22px;
   border: none;
@@ -78,17 +69,14 @@ body {
   cursor: pointer;
   transition: background-color 0.2s ease;
 }
-
 .thanh-nhap button:hover {
   background: #5b21b6;
 }
-
 #danh-sach {
   margin: 0;
   padding: 0 20px;
   list-style: none;
 }
-
 #danh-sach li {
   display: flex;
   align-items: center;
@@ -98,11 +86,9 @@ body {
   cursor: pointer;
   user-select: none;
 }
-
 #danh-sach li:last-child {
   border-bottom: none;
 }
-
 .o-kiem {
   position: relative;
   flex: 0 0 20px;
@@ -113,7 +99,6 @@ body {
   background: #ffffff;
   transition: background-color 0.2s ease, border-color 0.2s ease;
 }
-
 .ten-viec {
   flex: 1;
   min-width: 0;
@@ -123,12 +108,10 @@ body {
   word-break: break-word;
   transition: color 0.2s ease;
 }
-
 #danh-sach li.done .o-kiem {
   background: #6d28d9;
   border-color: #6d28d9;
 }
-
 #danh-sach li.done .o-kiem::after {
   content: "✓";
   position: absolute;
@@ -140,12 +123,10 @@ body {
   font-size: 13px;
   font-weight: 700;
 }
-
 #danh-sach li.done .ten-viec {
   color: #9ca3af;
   text-decoration: line-through;
 }
-
 .nut-xoa {
   flex-shrink: 0;
   padding: 5px 12px;
@@ -159,11 +140,9 @@ body {
   cursor: pointer;
   transition: background-color 0.2s ease;
 }
-
 .nut-xoa:hover {
   background: #fecaca;
 }
-
 .chan-trang {
   padding: 16px 24px;
   color: #6b7280;
