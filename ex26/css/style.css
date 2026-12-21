@@ -2,18 +2,15 @@ body {
   min-height: 100vh;
   background: #f1f3f7;
 }
-
 .the-clb {
   max-width: 720px;
   border-radius: 12px;
   overflow: hidden;
 }
-
 .the-clb .card-header {
   border-bottom: none;
   letter-spacing: 0.2px;
 }
-
 .the-clb .form-control:focus,
 .the-clb .form-select:focus {
   border-color: #198754;
