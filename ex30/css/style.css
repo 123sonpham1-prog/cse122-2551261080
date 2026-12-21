@@ -1,0 +1,60 @@
+body {
+  background: #f1f5f9;
+}
+
+.sidebar {
+  width: 230px;
+  min-width: 230px;
+  flex: 0 0 230px;
+}
+
+.noi-dung-chinh {
+  min-height: 100vh;
+  background: #f1f5f9;
+}
+
+.card {
+  border-radius: 10px;
+}
+
+.card-header {
+  border-top-left-radius: 10px !important;
+  border-top-right-radius: 10px !important;
+}
+
+.progress {
+  height: 6px;
+  border-radius: 999px;
+  overflow: hidden;
+  background-color: #e2e8f0;
+}
+
+.progress-bar {
+  border-radius: 999px;
+}
+
+.list-group-item:last-child {
+  border-bottom-left-radius: 10px;
+  border-bottom-right-radius: 10px;
+}
+
+@media (max-width: 767.98px) {
+  .bang-dieu-khien {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    min-width: 0;
+    flex: 0 0 auto;
+  }
+
+  .noi-dung-chinh {
+    min-height: auto;
+  }
+
+  .noi-dung-chinh > .d-flex {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+}
