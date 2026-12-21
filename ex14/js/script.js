@@ -1,55 +1,54 @@
-
-const wonders = [
+const kyQuan = [
   {
-    name: "Vịnh Hạ Long",
-    image: "images/1-vinh-ha-long.jpg",
-    description: "Gần 2.000 đảo đá vôi, Di sản thiên nhiên thế giới, thuộc Quảng Ninh."
+    ten: "Vịnh Hạ Long",
+    anh: "images/1-vinh-ha-long.jpg",
+    moTa: "Gần 2.000 đảo đá vôi, Di sản thiên nhiên thế giới, thuộc Quảng Ninh."
   },
   {
-    name: "Hang Sơn Đoòng",
-    image: "images/2-son-doong.jpg",
-    description: "Hang động tự nhiên lớn nhất thế giới, thuộc Quảng Bình."
+    ten: "Hang Sơn Đoòng",
+    anh: "images/2-son-doong.jpg",
+    moTa: "Hang động tự nhiên lớn nhất thế giới, thuộc Quảng Bình."
   },
   {
-    name: "Thác Bản Giốc",
-    image: "images/3-thac-ban-gioc.jpg",
-    description: "Thác nước đẹp nhất Việt Nam, nằm ở Cao Bằng."
+    ten: "Thác Bản Giốc",
+    anh: "images/3-thac-ban-gioc.jpg",
+    moTa: "Thác nước đẹp nhất Việt Nam, nằm ở Cao Bằng."
   },
   {
-    name: "Fansipan",
-    image: "images/4-fansipan.jpg",
-    description: "“Mái nhà Đông Dương”, cao 3.147 m, thuộc Lào Cai."
+    ten: "Fansipan",
+    anh: "images/4-fansipan.jpg",
+    moTa: "“Mái nhà Đông Dương”, cao 3.147 m, thuộc Lào Cai."
   },
   {
-    name: "Đồng bằng sông Cửu Long",
-    image: "images/5-mekong.jpg",
-    description: "Vựa lúa, miệt vườn sông nước trù phú miền Nam."
+    ten: "Đồng bằng sông Cửu Long",
+    anh: "images/5-mekong.jpg",
+    moTa: "Vựa lúa, miệt vườn sông nước trù phú miền Nam."
   },
   {
-    name: "Động Phong Nha",
-    image: "images/6-phong-nha.jpg",
-    description: "Hệ thống hang động kỳ vĩ, Di sản thiên nhiên thế giới."
+    ten: "Động Phong Nha",
+    anh: "images/6-phong-nha.jpg",
+    moTa: "Hệ thống hang động kỳ vĩ, Di sản thiên nhiên thế giới."
   }
 ];
 
-const wondersGrid = document.getElementById("wonders-grid");
+const luoiKyQuan = document.getElementById("luoi-ky-quan");
 
-wonders.forEach(function (item, index) {
-  const card = document.createElement("article");
-  card.className = "card";
+kyQuan.forEach(function (item, viTri) {
+  const the = document.createElement("article");
+  the.className = "the";
 
-  const image = document.createElement("img");
-  image.src = item.image;
-  image.alt = item.name;
+  const anh = document.createElement("img");
+  anh.src = item.anh;
+  anh.alt = item.ten;
 
-  const title = document.createElement("h2");
-  title.textContent = (index + 1) + ". " + item.name;
+  const tieuDe = document.createElement("h2");
+  tieuDe.textContent = (viTri + 1) + ". " + item.ten;
 
-  const description = document.createElement("p");
-  description.textContent = item.description;
+  const moTa = document.createElement("p");
+  moTa.textContent = item.moTa;
 
-  card.appendChild(image);
-  card.appendChild(title);
-  card.appendChild(description);
-  wondersGrid.appendChild(card);
+  the.appendChild(anh);
+  the.appendChild(tieuDe);
+  the.appendChild(moTa);
+  luoiKyQuan.appendChild(the);
 });

@@ -1,4 +1,3 @@
-
 * {
   box-sizing: border-box;
 }
@@ -10,7 +9,7 @@ body {
   font-family: Arial, Helvetica, sans-serif;
 }
 
-.page-container {
+.khung-bai {
   max-width: 1180px;
   margin: 0 auto;
   background: #ffffff;
@@ -31,7 +30,7 @@ header h1 {
   letter-spacing: 0.2px;
 }
 
-.intro-text {
+.dan-nhap {
   margin: 0;
   padding: 14px 24px;
   color: #1b5e20;
@@ -41,14 +40,14 @@ header h1 {
   border-bottom: 1px solid #e0e6df;
 }
 
-.wonders-grid {
+.luoi-ky-quan {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 18px;
   padding: 20px 24px 26px;
 }
 
-.card {
+.the {
   overflow: hidden;
   background: #ffffff;
   border: 1px solid #e0e6df;
@@ -56,7 +55,7 @@ header h1 {
   box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
 }
 
-.card img {
+.the img {
   display: block;
   width: 100%;
   height: 150px;
@@ -64,14 +63,14 @@ header h1 {
   border-bottom: 3px solid #2E7D32;
 }
 
-.card h2 {
+.the h2 {
   margin: 14px 16px 8px;
   color: #1b5e20;
   font-size: 19px;
   line-height: 1.3;
 }
 
-.card p {
+.the p {
   margin: 0 16px 16px;
   color: #374151;
   font-size: 15px;
@@ -79,7 +78,7 @@ header h1 {
 }
 
 @media (max-width: 900px) {
-  .wonders-grid {
+  .luoi-ky-quan {
     grid-template-columns: repeat(2, 1fr);
   }
 }
@@ -89,7 +88,7 @@ header h1 {
     font-size: 24px;
   }
 
-  .wonders-grid {
+  .luoi-ky-quan {
     grid-template-columns: 1fr;
     padding: 16px;
   }
