@@ -1,60 +1,62 @@
-const cacOTai = {
-  gioChuc: document.getElementById("gio-chuc"),
-  gioDonVi: document.getElementById("gio-don-vi"),
-  phutChuc: document.getElementById("phut-chuc"),
-  phutDonVi: document.getElementById("phut-don-vi"),
-  giayChuc: document.getElementById("giay-chuc"),
-  giayDonVi: document.getElementById("giay-don-vi")
+
+const digitElements = {
+  hourTens: document.getElementById("hour-tens"),
+  hourOnes: document.getElementById("hour-ones"),
+  minuteTens: document.getElementById("minute-tens"),
+  minuteOnes: document.getElementById("minute-ones"),
+  secondTens: document.getElementById("second-tens"),
+  secondOnes: document.getElementById("second-ones")
 };
 
-const haiCham = [
-  document.getElementById("hai-cham-1"),
-  document.getElementById("hai-cham-2")
+const colons = [
+  document.getElementById("colon-1"),
+  document.getElementById("colon-2")
 ];
 
-const loiChaoEl = document.getElementById("loi-chao");
+const greetingEl = document.getElementById("greeting");
 
-function haiChuSo(n) {
-  return String(n).padStart(2, "0");
+function formatTwoDigits(number) {
+  return String(number).padStart(2, "0");
 }
 
-function datAnh(phanTu, chuSo) {
-  phanTu.src = "images/0" + chuSo + ".gif";
-  phanTu.alt = "Chữ số " + chuSo;
+function setImage(element, digit) {
+  element.src = "images/0" + digit + ".gif";
+  element.alt = "Chữ số " + digit;
 }
 
-function capNhatDongHo() {
-  const bayGio = new Date();
-  const gio = haiChuSo(bayGio.getHours());
-  const phut = haiChuSo(bayGio.getMinutes());
-  const giay = haiChuSo(bayGio.getSeconds());
+function updateClock() {
+  const currentTime = new Date();
 
-  datAnh(cacOTai.gioChuc, gio[0]);
-  datAnh(cacOTai.gioDonVi, gio[1]);
-  datAnh(cacOTai.phutChuc, phut[0]);
-  datAnh(cacOTai.phutDonVi, phut[1]);
-  datAnh(cacOTai.giayChuc, giay[0]);
-  datAnh(cacOTai.giayDonVi, giay[1]);
+  const hours = formatTwoDigits(currentTime.getHours());
+  const minutes = formatTwoDigits(currentTime.getMinutes());
+  const seconds = formatTwoDigits(currentTime.getSeconds());
 
-  capNhatLoiChao(bayGio.getHours());
+  setImage(digitElements.hourTens, hours[0]);
+  setImage(digitElements.hourOnes, hours[1]);
+  setImage(digitElements.minuteTens, minutes[0]);
+  setImage(digitElements.minuteOnes, minutes[1]);
+  setImage(digitElements.secondTens, seconds[0]);
+  setImage(digitElements.secondOnes, seconds[1]);
+
+  updateGreeting(currentTime.getHours());
 }
 
-function capNhatLoiChao(gio) {
-  if (gio < 12) {
-    loiChaoEl.textContent = "Chào buổi sáng";
-  } else if (gio < 18) {
-    loiChaoEl.textContent = "Chào buổi chiều";
+function updateGreeting(hour) {
+  if (hour < 12) {
+    greetingEl.textContent = "Chào buổi sáng";
+  } else if (hour < 18) {
+    greetingEl.textContent = "Chào buổi chiều";
   } else {
-    loiChaoEl.textContent = "Chào buổi tối";
+    greetingEl.textContent = "Chào buổi tối";
   }
 }
 
-function nhapNhayHaiCham() {
-  haiCham.forEach(function (anh) {
-    anh.classList.toggle("an");
+function blinkColons() {
+  colons.forEach(function (colon) {
+    colon.classList.toggle("hidden");
   });
 }
 
-capNhatDongHo();
-setInterval(capNhatDongHo, 1000);
-setInterval(nhapNhayHaiCham, 500);
+updateClock();
+setInterval(updateClock, 1000);
+setInterval(blinkColons, 500);
