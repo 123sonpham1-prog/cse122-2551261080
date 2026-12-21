@@ -1,6 +1,5 @@
     const anhMinhHoa = document.getElementById("anh-minh-hoa");
     const cacNutHieuUng = document.querySelectorAll(".nut-hieu-ung");
-
     const HIEU_UNG = {
       "gray": { filter: "grayscale(1)" },
       "xray": { filter: "invert(1) grayscale(1) contrast(1.6)" },
@@ -21,7 +20,6 @@
       },
       "alpha": { opacity: "0.4" }
     };
-
     function datLaiAnh() {
       anhMinhHoa.style.filter = "none";
       anhMinhHoa.style.transform = "none";
@@ -29,15 +27,12 @@
       anhMinhHoa.style.maskImage = "none";
       anhMinhHoa.style.webkitMaskImage = "none";
     }
-
     function apDungHieuUng(tenHieuUng) {
       datLaiAnh();
-
       const cauHinh = HIEU_UNG[tenHieuUng];
       if (!cauHinh) {
         return;
       }
-
       if (cauHinh.filter !== undefined) {
         anhMinhHoa.style.filter = cauHinh.filter;
       }
@@ -54,18 +49,15 @@
         anhMinhHoa.style.webkitMaskImage = cauHinh.webkitMaskImage;
       }
     }
-
     cacNutHieuUng.forEach(function (nut) {
       nut.addEventListener("click", function () {
         cacNutHieuUng.forEach(function (nutKhac) {
           nutKhac.classList.remove("active");
           nutKhac.setAttribute("aria-pressed", "false");
         });
-
         nut.classList.add("active");
         nut.setAttribute("aria-pressed", "true");
         apDungHieuUng(nut.dataset.hieuUng);
       });
     });
-
     apDungHieuUng("gray");
