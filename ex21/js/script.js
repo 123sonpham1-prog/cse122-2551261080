@@ -1,15 +1,15 @@
-const menuLinks = document.querySelectorAll(".menu a");
+const cacMucMenu = document.querySelectorAll(".menu a");
 
-menuLinks.forEach(function (link) {
-  link.addEventListener("click", function (event) {
-    event.preventDefault();
+cacMucMenu.forEach(function (lienKet) {
+  lienKet.addEventListener("click", function (suKien) {
+    suKien.preventDefault();
 
-    menuLinks.forEach(function (otherLink) {
-      otherLink.classList.remove("active");
-      otherLink.removeAttribute("aria-current");
+    cacMucMenu.forEach(function (khac) {
+      khac.classList.remove("dang-chon");
+      khac.removeAttribute("aria-current");
     });
 
-    link.classList.add("active");
-    link.setAttribute("aria-current", "page");
+    lienKet.classList.add("dang-chon");
+    lienKet.setAttribute("aria-current", "page");
   });
 });
