@@ -1,4 +1,3 @@
-
 * {
   box-sizing: border-box;
 }
@@ -11,7 +10,7 @@ body {
   font-family: "Times New Roman", Times, serif;
 }
 
-.article-container {
+.khung-bai {
   max-width: 1060px;
   margin: 0 auto;
   display: grid;
@@ -20,11 +19,11 @@ body {
   align-items: start;
 }
 
-.mountain-image {
+.anh-mui-ne {
   margin: 0;
 }
 
-.mountain-image img {
+.anh-mui-ne img {
   display: block;
   width: 100%;
   height: auto;
@@ -34,12 +33,12 @@ body {
   transition: transform 0.3s ease;
 }
 
-.mountain-image img.zoomed {
+.anh-mui-ne img.phong-to {
   transform: scale(1.04);
   cursor: zoom-out;
 }
 
-.article-content h1 {
+.noi-dung h1 {
   margin: 0 0 18px;
   color: #C9A227;
   font-size: 28px;
@@ -52,14 +51,14 @@ body {
     4px 4px 8px rgba(0, 0, 0, 0.28);
 }
 
-.content-box {
+.khung-noi-dung {
   padding: 20px 26px;
   border: 2px dashed #E07B00;
   border-radius: 8px;
   background: #ffffff;
 }
 
-.content-box p {
+.khung-noi-dung p {
   margin: 0 0 15px;
   color: #1f2937;
   font-size: 18px;
@@ -67,30 +66,30 @@ body {
   text-align: justify;
 }
 
-.content-box p:last-child {
+.khung-noi-dung p:last-child {
   margin-bottom: 0;
 }
 
-.location-name {
+.dia-danh {
   color: #d32f2f;
   font-weight: 700;
 }
 
 @media (max-width: 760px) {
-  .article-container {
+  .khung-bai {
     grid-template-columns: 1fr;
     gap: 22px;
   }
 
-  .mountain-image {
+  .anh-mui-ne {
     max-width: 340px;
   }
 
-  .article-content h1 {
+  .noi-dung h1 {
     font-size: 24px;
   }
 
-  .content-box {
+  .khung-noi-dung {
     padding: 16px 18px;
   }
 }
