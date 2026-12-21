@@ -1,16 +1,16 @@
 :root {
-  --nen: #ffffff;
-  --chu: #0f172a;
-  --the: #f1f5f9;
-  --vien: #e2e8f0;
-  --nhan: #2563eb;
+  --bg: #ffffff;
+  --text: #0f172a;
+  --card-bg: #f1f5f9;
+  --border: #e2e8f0;
+  --accent: #2563eb;
 }
-body.toi {
-  --nen: #0f172a;
-  --chu: #e2e8f0;
-  --the: #1e293b;
-  --vien: #334155;
-  --nhan: #60a5fa;
+body.dark {
+  --bg: #0f172a;
+  --text: #e2e8f0;
+  --card-bg: #1e293b;
+  --border: #334155;
+  --accent: #60a5fa;
 }
 * {
   box-sizing: border-box;
@@ -19,28 +19,28 @@ body {
   min-height: 100vh;
   margin: 0;
   padding: 28px 32px 36px;
-  background-color: var(--nen);
-  color: var(--chu);
+  background-color: var(--bg);
+  color: var(--text);
   font-family: Arial, Helvetica, sans-serif;
   transition: background-color 0.35s ease, color 0.35s ease;
 }
-.khung-noi-dung {
+.container {
   max-width: 1100px;
   margin: 0 auto;
 }
-.thanh-dau {
+.header {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 16px;
   margin-bottom: 22px;
 }
-.thanh-dau h1 {
+.header h1 {
   margin: 0;
   font-size: 30px;
   line-height: 1.2;
 }
-.cong-gat {
+.toggle-switch {
   position: relative;
   flex-shrink: 0;
   width: 64px;
@@ -52,14 +52,14 @@ body {
   cursor: pointer;
   transition: background-color 0.3s ease;
 }
-.cong-gat:focus-visible {
-  outline: 2px solid var(--nhan);
+.toggle-switch:focus-visible {
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
-body.toi .cong-gat {
+body.dark .toggle-switch {
   background: #60a5fa;
 }
-.cham-tron {
+.toggle-knob {
   position: absolute;
   top: 3px;
   left: 3px;
@@ -70,25 +70,25 @@ body.toi .cong-gat {
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
   transition: transform 0.3s ease;
 }
-body.toi .cong-gat .cham-tron {
+body.dark .toggle-switch .toggle-knob {
   transform: translateX(32px);
 }
-.the-noi-dung {
+.card {
   margin-bottom: 14px;
   padding: 18px 22px;
-  background-color: var(--the);
-  border: 1px solid var(--vien);
+  background-color: var(--card-bg);
+  border: 1px solid var(--border);
   border-radius: 10px;
   transition: background-color 0.35s ease, border-color 0.35s ease;
 }
-.the-noi-dung h2 {
+.card h2 {
   margin: 0 0 8px;
-  color: var(--nhan);
+  color: var(--accent);
   font-size: 18px;
   line-height: 1.35;
   transition: color 0.35s ease;
 }
-.the-noi-dung p {
+.card p {
   margin: 0;
   font-size: 15px;
   line-height: 1.55;
@@ -97,20 +97,20 @@ code {
   font-family: Consolas, "Courier New", monospace;
   font-size: 0.95em;
 }
-.trang-thai {
+.status {
   margin: 18px 0 0;
   color: #64748b;
   font-size: 14px;
   transition: color 0.35s ease;
 }
-body.toi .trang-thai {
+body.dark .status {
   color: #94a3b8;
 }
 @media (max-width: 560px) {
   body {
     padding: 22px 18px 30px;
   }
-  .thanh-dau h1 {
+  .header h1 {
     font-size: 24px;
   }
 }
