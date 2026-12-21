@@ -8,27 +8,27 @@
   <link rel="icon" type="image/png" href="images/favicon.png">
 </head>
 <body>
-  <main class="khung-noi-dung">
-    <header class="thanh-dau">
+  <main class="container">
+    <header class="header">
       <h1>Chế độ Tối / Sáng</h1>
-      <button type="button" class="cong-gat" id="cong-gat" role="switch"
+      <button type="button" class="toggle-switch" id="toggle-switch" role="switch"
               aria-checked="false" aria-label="Bật chế độ tối">
-        <span class="cham-tron"></span>
+        <span class="toggle-knob"></span>
       </button>
     </header>
-    <section class="the-noi-dung">
+    <section class="card">
       <h2>Biến CSS (CSS Variables)</h2>
-      <p>Toàn bộ màu sắc được khai báo trong <code>:root</code> và ghi đè bằng class <code>.toi</code>.</p>
+      <p>Toàn bộ màu sắc được khai báo trong <code>:root</code> và ghi đè bằng class <code>.dark</code>.</p>
     </section>
-    <section class="the-noi-dung">
+    <section class="card">
       <h2>Chuyển đổi bằng JavaScript</h2>
-      <p>Nút gạt thêm/bỏ class <code>.toi</code> trên <code>&lt;body&gt;</code> — mọi thành phần tự đổi màu.</p>
+      <p>Nút gạt thêm/bỏ class <code>.dark</code> trên <code>&lt;body&gt;</code> — mọi thành phần tự đổi màu.</p>
     </section>
-    <section class="the-noi-dung">
+    <section class="card">
       <h2>Chuyển màu mượt</h2>
       <p>Dùng <code>transition</code> để màu nền và chữ chuyển dần, không bị giật.</p>
     </section>
-    <p class="trang-thai" id="trang-thai" aria-live="polite">
+    <p class="status" id="status" aria-live="polite">
       Đây là giao diện ở chế độ SÁNG (đang tắt).
     </p>
   </main>

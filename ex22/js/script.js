@@ -1,17 +1,20 @@
-const congGat = document.getElementById("cong-gat");
-const trangThaiEl = document.getElementById("trang-thai");
-function capNhatTrangThai() {
-  const dangToi = document.body.classList.contains("toi");
-  congGat.setAttribute("aria-checked", String(dangToi));
-  congGat.setAttribute("aria-label", dangToi ? "Tắt chế độ tối" : "Bật chế độ tối");
-  if (dangToi) {
-    trangThaiEl.textContent = "Đây là giao diện ở chế độ TỐI (đang bật).";
+const toggleSwitch = document.getElementById("toggle-switch");
+const statusEl = document.getElementById("status");
+
+function updateStatus() {
+  const isDark = document.body.classList.contains("dark");
+  toggleSwitch.setAttribute("aria-checked", String(isDark));
+  toggleSwitch.setAttribute("aria-label", isDark ? "Tắt chế độ tối" : "Bật chế độ tối");
+  if (isDark) {
+    statusEl.textContent = "Đây là giao diện ở chế độ TỐI (đang bật).";
   } else {
-    trangThaiEl.textContent = "Đây là giao diện ở chế độ SÁNG (đang tắt).";
+    statusEl.textContent = "Đây là giao diện ở chế độ SÁNG (đang tắt).";
   }
 }
-congGat.addEventListener("click", function () {
-  document.body.classList.toggle("toi");
-  capNhatTrangThai();
+
+toggleSwitch.addEventListener("click", function () {
+  document.body.classList.toggle("dark");
+  updateStatus();
 });
-capNhatTrangThai();
+
+updateStatus();
