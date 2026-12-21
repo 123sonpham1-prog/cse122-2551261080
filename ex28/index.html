@@ -8,15 +8,15 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <main class="container py-4 khung-bai">
+  <main class="container py-4 lesson-container">
     <h1 class="h2 fw-bold text-center text-primary mb-4">Khám phá điểm đến</h1>
-    <div id="trinh" class="carousel slide rounded overflow-hidden shadow" data-bs-ride="carousel">
+    <div id="carousel" class="carousel slide rounded overflow-hidden shadow" data-bs-ride="carousel">
       <div class="carousel-indicators">
-        <button type="button" data-bs-target="#trinh" data-bs-slide-to="0"
+        <button type="button" data-bs-target="#carousel" data-bs-slide-to="0"
                 class="active" aria-current="true" aria-label="Slide 1"></button>
-        <button type="button" data-bs-target="#trinh" data-bs-slide-to="1"
+        <button type="button" data-bs-target="#carousel" data-bs-slide-to="1"
                 aria-label="Slide 2"></button>
-        <button type="button" data-bs-target="#trinh" data-bs-slide-to="2"
+        <button type="button" data-bs-target="#carousel" data-bs-slide-to="2"
                 aria-label="Slide 3"></button>
       </div>
       <div class="carousel-inner">
@@ -42,44 +42,44 @@
           </div>
         </div>
       </div>
-      <button class="carousel-control-prev" type="button" data-bs-target="#trinh" data-bs-slide="prev">
+      <button class="carousel-control-prev" type="button" data-bs-target="#carousel" data-bs-slide="prev">
         <span class="carousel-control-prev-icon" aria-hidden="true"></span>
         <span class="visually-hidden">Trước</span>
       </button>
-      <button class="carousel-control-next" type="button" data-bs-target="#trinh" data-bs-slide="next">
+      <button class="carousel-control-next" type="button" data-bs-target="#carousel" data-bs-slide="next">
         <span class="carousel-control-next-icon" aria-hidden="true"></span>
         <span class="visually-hidden">Sau</span>
       </button>
     </div>
-    <ul class="nav nav-pills mt-4 justify-content-center" id="tab-diem-den" role="tablist">
+    <ul class="nav nav-pills mt-4 justify-content-center" id="destination-tabs" role="tablist">
       <li class="nav-item" role="presentation">
-        <button class="nav-link active" id="tab-gioi-thieu" data-bs-toggle="pill"
-                data-bs-target="#t1" type="button" role="tab"
-                aria-controls="t1" aria-selected="true">Giới thiệu</button>
+        <button class="nav-link active" id="tab-overview" data-bs-toggle="pill"
+                data-bs-target="#overview" type="button" role="tab"
+                aria-controls="overview" aria-selected="true">Giới thiệu</button>
       </li>
       <li class="nav-item" role="presentation">
-        <button class="nav-link" id="tab-lich-trinh" data-bs-toggle="pill"
-                data-bs-target="#t2" type="button" role="tab"
-                aria-controls="t2" aria-selected="false">Lịch trình</button>
+        <button class="nav-link" id="tab-itinerary" data-bs-toggle="pill"
+                data-bs-target="#itinerary" type="button" role="tab"
+                aria-controls="itinerary" aria-selected="false">Lịch trình</button>
       </li>
       <li class="nav-item" role="presentation">
-        <button class="nav-link" id="tab-chi-phi" data-bs-toggle="pill"
-                data-bs-target="#t3" type="button" role="tab"
-                aria-controls="t3" aria-selected="false">Chi phí</button>
+        <button class="nav-link" id="tab-cost" data-bs-toggle="pill"
+                data-bs-target="#cost" type="button" role="tab"
+                aria-controls="cost" aria-selected="false">Chi phí</button>
       </li>
     </ul>
-    <div class="tab-content mt-3" id="noi-dung-tab">
-      <div class="tab-pane fade show active" id="t1" role="tabpanel" aria-labelledby="tab-gioi-thieu">
+    <div class="tab-content mt-3" id="tab-content">
+      <div class="tab-pane fade show active" id="overview" role="tabpanel" aria-labelledby="tab-overview">
         <p class="mb-0">
           Hành trình khám phá các danh thắng nổi tiếng Việt Nam với dịch vụ tiêu chuẩn 4 sao.
         </p>
       </div>
-      <div class="tab-pane fade" id="t2" role="tabpanel" aria-labelledby="tab-lich-trinh">
+      <div class="tab-pane fade" id="itinerary" role="tabpanel" aria-labelledby="tab-itinerary">
         <p class="mb-0">
           Ngày 1: Hà Nội - Hạ Long. Ngày 2: Quảng Bình - Sơn Đoòng. Ngày 3: Cao Bằng - Bản Giốc.
         </p>
       </div>
-      <div class="tab-pane fade" id="t3" role="tabpanel" aria-labelledby="tab-chi-phi">
+      <div class="tab-pane fade" id="cost" role="tabpanel" aria-labelledby="tab-cost">
         <p class="mb-0">
           Trọn gói 4.900.000đ/người (đã bao gồm vé tham quan, khách sạn 4 sao và các bữa ăn).
         </p>

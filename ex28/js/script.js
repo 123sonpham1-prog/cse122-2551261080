@@ -1,12 +1,12 @@
-const trinh = document.getElementById("trinh");
-const carousel = bootstrap.Carousel.getOrCreateInstance(trinh);
+const carouselEl = document.getElementById("carousel");
+const carousel = bootstrap.Carousel.getOrCreateInstance(carouselEl);
 
-trinh.addEventListener("focusin", function () {
+carouselEl.addEventListener("focusin", function () {
   carousel.pause();
 });
 
-trinh.addEventListener("focusout", function (suKien) {
-  if (!trinh.contains(suKien.relatedTarget)) {
+carouselEl.addEventListener("focusout", function (event) {
+  if (!carouselEl.contains(event.relatedTarget)) {
     carousel.cycle();
   }
 });
