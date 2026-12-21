@@ -7,14 +7,14 @@ body {
   color: #1f2937;
   font-family: Arial, Helvetica, sans-serif;
 }
-.cong-thong-tin {
+.portal-layout {
   min-height: 100vh;
   display: grid;
   grid-template-columns: 200px minmax(0, 1fr) 220px;
   grid-template-rows: auto 1fr;
   grid-template-areas:
     "banner banner banner"
-    "menu main qc";
+    "menu main ads";
 }
 .banner {
   grid-area: banner;
@@ -62,7 +62,7 @@ body {
   transition: background-color 0.2s ease;
 }
 .menu a:hover,
-.menu a.dang-chon {
+.menu a.active {
   background: rgba(0, 0, 0, 0.18);
 }
 .main {
@@ -76,7 +76,7 @@ body {
   font-size: 24px;
   line-height: 1.3;
 }
-.muc-bai {
+.lesson-topics {
   display: flex;
   flex-wrap: wrap;
   gap: 6px 22px;
@@ -89,29 +89,29 @@ body {
   color: #4a3500;
   font-weight: 600;
 }
-.muc-bai li::before {
+.lesson-topics li::before {
   content: "• ";
 }
-.khung-bai-tap {
+.exercise-box {
   padding: 20px 24px;
   border: 1px solid #e0e0e0;
   border-radius: 10px;
   box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
 }
-.khung-bai-tap > p {
+.exercise-box > p {
   margin: 0 0 18px;
   line-height: 1.5;
 }
-.vi-du {
+.example-box {
   text-align: center;
   font-size: 16px;
   line-height: 1.75;
 }
-.vi-du p {
+.example-box p {
   margin: 0;
 }
-.qc {
-  grid-area: qc;
+.ads {
+  grid-area: ads;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -119,7 +119,7 @@ body {
   padding: 16px 14px;
   background: #ffffff;
 }
-.qc img {
+.ads img {
   display: block;
   width: 100%;
   max-width: 200px;
@@ -128,14 +128,14 @@ body {
   border-radius: 6px;
 }
 @media (max-width: 768px) {
-  .cong-thong-tin {
+  .portal-layout {
     grid-template-columns: 1fr;
     grid-template-rows: auto;
     grid-template-areas:
       "banner"
       "menu"
       "main"
-      "qc";
+      "ads";
     align-content: start;
   }
   .banner {
@@ -151,7 +151,7 @@ body {
   .menu a {
     border-right: 1px solid rgba(255, 255, 255, 0.16);
   }
-  .qc {
+  .ads {
     flex-direction: row;
     flex-wrap: wrap;
     justify-content: center;
