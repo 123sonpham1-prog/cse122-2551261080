@@ -1,8 +1,10 @@
 const bangGia = document.querySelector(".bang-gia");
 const thongBaoGoi = document.createElement("p");
+
 thongBaoGoi.className = "thong-bao-goi";
 thongBaoGoi.setAttribute("role", "status");
 bangGia.insertAdjacentElement("afterend", thongBaoGoi);
+
 document.querySelectorAll(".nut-goi").forEach(function (nut) {
   nut.addEventListener("click", function () {
     const goi = nut.closest(".goi");
