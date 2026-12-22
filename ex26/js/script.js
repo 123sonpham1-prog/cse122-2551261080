@@ -5,12 +5,14 @@ function hienThongBao(noiDung, loai) {
   if (!noiDung) {
     return;
   }
+
   const hopThongBao = document.createElement("div");
   hopThongBao.className = "alert alert-" + loai + " mb-0";
   hopThongBao.setAttribute("role", "alert");
   hopThongBao.textContent = noiDung;
   vungThongBao.appendChild(hopThongBao);
 }
+
 formClb.addEventListener("submit", function (event) {
   event.preventDefault();
   if (!formClb.checkValidity()) {
@@ -18,6 +20,7 @@ formClb.addEventListener("submit", function (event) {
     hienThongBao("Vui lòng kiểm tra lại các thông tin bắt buộc trước khi đăng ký.", "danger");
     return;
   }
+
   formClb.classList.remove("was-validated");
   const duLieu = new FormData(formClb);
   const hoTen = String(duLieu.get("hoTen") || "").trim();
