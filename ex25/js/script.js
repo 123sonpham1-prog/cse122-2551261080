@@ -1,5 +1,6 @@
 const menu = document.getElementById("menu");
 const cacLienKetMenu = menu.querySelectorAll(".nav-link");
+
 cacLienKetMenu.forEach(function (lienKet) {
   lienKet.addEventListener("click", function (suKien) {
     suKien.preventDefault();
@@ -7,6 +8,7 @@ cacLienKetMenu.forEach(function (lienKet) {
       khac.classList.remove("active");
       khac.removeAttribute("aria-current");
     });
+    
     lienKet.classList.add("active");
     lienKet.setAttribute("aria-current", "page");
 
