@@ -8,7 +8,7 @@ body {
   flex: 0 0 230px;
 }
 
-.main-content {
+.noi-dung-chinh {
   min-height: 100vh;
   background: #f1f5f9;
 }
@@ -27,6 +27,7 @@ body {
   border-radius: 999px;
   overflow: hidden;
   background-color: #e2e8f0;
+  box-shadow: none;
 }
 
 .progress-bar {
@@ -39,7 +40,7 @@ body {
 }
 
 @media (max-width: 767.98px) {
-  .dashboard {
+  .bang-dieu-khien {
     flex-direction: column;
   }
 
@@ -49,11 +50,11 @@ body {
     flex: 0 0 auto;
   }
 
-  .main-content {
+  .noi-dung-chinh {
     min-height: auto;
   }
 
-  .main-content > .d-flex {
+  .noi-dung-chinh > .d-flex {
     flex-wrap: wrap;
     gap: 10px;
   }
