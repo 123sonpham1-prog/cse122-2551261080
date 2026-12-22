@@ -1,64 +1,64 @@
-const pagination = document.querySelector(".pagination");
-const pageItems = Array.from(pagination.querySelectorAll(".page-item"));
-const prevItem = pageItems.find(function (item) {
-  return item.textContent.trim() === "Trước";
+const phanTrang = document.querySelector(".pagination");
+const cacMuc = Array.from(phanTrang.querySelectorAll(".page-item"));
+const mucTruoc = cacMuc.find(function (muc) {
+  return muc.textContent.trim() === "Trước";
 });
-const nextItem = pageItems.find(function (item) {
-  return item.textContent.trim() === "Sau";
+const mucSau = cacMuc.find(function (muc) {
+  return muc.textContent.trim() === "Sau";
 });
-const numberItems = pageItems.filter(function (item) {
-  return /^\d+$/.test(item.textContent.trim());
+const mucSo = cacMuc.filter(function (muc) {
+  return /^\d+$/.test(muc.textContent.trim());
 });
-let currentPage = 1;
+let trangHienTai = 1;
 
-function updatePagination() {
-  numberItems.forEach(function (item) {
-    const pageNumber = Number(item.textContent.trim());
-    const isActive = pageNumber === currentPage;
+function capNhatPhanTrang() {
+  mucSo.forEach(function (muc) {
+    const so = Number(muc.textContent.trim());
+    const dangChon = so === trangHienTai;
 
-    item.classList.toggle("active", isActive);
-    if (isActive) {
-      item.setAttribute("aria-current", "page");
+    muc.classList.toggle("active", dangChon);
+    if (dangChon) {
+      muc.setAttribute("aria-current", "page");
     } else {
-      item.removeAttribute("aria-current");
+      muc.removeAttribute("aria-current");
     }
   });
 
-  const isFirstPage = currentPage === 1;
-  const isLastPage = currentPage === numberItems.length;
-  const prevLink = prevItem.querySelector(".page-link");
-  const nextLink = nextItem.querySelector(".page-link");
+  const dauTrang = trangHienTai === 1;
+  const cuoiTrang = trangHienTai === mucSo.length;
+  const lienKetTruoc = mucTruoc.querySelector(".page-link");
+  const lienKetSau = mucSau.querySelector(".page-link");
 
-  prevItem.classList.toggle("disabled", isFirstPage);
-  nextItem.classList.toggle("disabled", isLastPage);
-  prevLink.setAttribute("aria-disabled", String(isFirstPage));
-  nextLink.setAttribute("aria-disabled", String(isLastPage));
-  prevLink.tabIndex = isFirstPage ? -1 : 0;
-  nextLink.tabIndex = isLastPage ? -1 : 0;
+  mucTruoc.classList.toggle("disabled", dauTrang);
+  mucSau.classList.toggle("disabled", cuoiTrang);
+  lienKetTruoc.setAttribute("aria-disabled", String(dauTrang));
+  lienKetSau.setAttribute("aria-disabled", String(cuoiTrang));
+  lienKetTruoc.tabIndex = dauTrang ? -1 : 0;
+  lienKetSau.tabIndex = cuoiTrang ? -1 : 0;
 }
 
-pagination.addEventListener("click", function (event) {
-  const link = event.target.closest(".page-link");
-  if (!link) {
+phanTrang.addEventListener("click", function (suKien) {
+  const lienKet = suKien.target.closest(".page-link");
+  if (!lienKet) {
     return;
   }
 
-  event.preventDefault();
-  const item = link.closest(".page-item");
-  if (item.classList.contains("disabled")) {
+  suKien.preventDefault();
+  const muc = lienKet.closest(".page-item");
+  if (muc.classList.contains("disabled")) {
     return;
   }
 
-  const label = item.textContent.trim();
-  if (/^\d+$/.test(label)) {
-    currentPage = Number(label);
-  } else if (label === "Trước") {
-    currentPage = Math.max(1, currentPage - 1);
-  } else if (label === "Sau") {
-    currentPage = Math.min(numberItems.length, currentPage + 1);
+  const nhan = muc.textContent.trim();
+  if (/^\d+$/.test(nhan)) {
+    trangHienTai = Number(nhan);
+  } else if (nhan === "Trước") {
+    trangHienTai = Math.max(1, trangHienTai - 1);
+  } else if (nhan === "Sau") {
+    trangHienTai = Math.min(mucSo.length, trangHienTai + 1);
   }
 
-  updatePagination();
+  capNhatPhanTrang();
 });
 
-updatePagination();
+capNhatPhanTrang();
